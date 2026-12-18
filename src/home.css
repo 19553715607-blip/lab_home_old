@@ -1,0 +1,187 @@
+.home-page {
+  background: linear-gradient(110deg, #f0f8fe, #e6f2fc);
+}
+
+.hero {
+  position: relative;
+  aspect-ratio: 1536 / 478;
+  display: flex;
+  align-items: center;
+  padding-left: 5.05%;
+  background: linear-gradient(175deg, #e4f2ff 0%, #f0f7fd 38%, #e4f2fe 59%, #f5f9fc);
+}
+/* 仅取原稿中的摄影区域。图像固定比例，避免不同屏宽下露出原稿文字。 */
+.hero-art, .team-photo { background-image: url('./assets/desktop.png'); background-repeat: no-repeat; }
+.hero-art {
+  position: absolute;
+  inset: 0;
+  background-position: center 12.15%;
+  background-size: 100% auto;
+  mask-image:
+    linear-gradient(to right, transparent 37.1%, black 40%),
+    linear-gradient(65deg, transparent 40.6%, black 45%),
+    linear-gradient(120deg, transparent 42.2%, black 45.6%);
+}
+.hero-content { position: relative; margin-top: -1.5%; }
+.hero h1 { font-size: 5.18cqw; line-height: 1.16; letter-spacing: .04em; font-weight: 900; }
+.hero h1 span { color: var(--blue); }
+.hero p { margin-top: .66cqw; font-size: 1.485cqw; font-weight: 550; letter-spacing: .012em; }
+.hero-actions { display: flex; gap: 1.46cqw; margin-top: 2.13cqw; }
+.hero-actions .action { height: 3.88cqw; width: 14.6cqw; font-size: 1.54cqw; padding: 0; border-radius: .89cqw; }
+.hero-actions .secondary { width: 13.87cqw; }
+.directions { padding: 1.3% 2.04% 2.28%; }
+.directions h2 { margin-left: 1.16%; }
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; margin-top: 1.19cqw; }
+.software { --accent: var(--blue); --border: #68aeff; --soft: #f9fcff; }
+.hardware { --accent: var(--teal); --border: #11bebe; --soft: #e6fcfc; }
+.team-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  aspect-ratio: 728 / 261;
+  border: 1px solid var(--border);
+  border-radius: 1cqw;
+  background: var(--soft);
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color .16s, box-shadow .16s;
+}
+.team-card:hover { border-color: var(--accent); box-shadow: 0 6px 18px #17365b10; }
+.team-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-position: 4.18% 82.52%;
+  background-size: 212.4% auto;
+  mask-image: linear-gradient(to right, transparent 45.6%, black 53%),
+    linear-gradient(122deg, transparent 47.2%, black 54%);
+}
+.hardware .team-photo {
+  background-position: 96% 82.52%;
+  mask-image: linear-gradient(to right, transparent 48.5%, black 55%),
+    linear-gradient(122deg, transparent 49.3%, black 55%);
+}
+.team-name, .team-label, .team-action { margin-left: 4.05%; }
+.team-name { font-size: 2.88cqw; line-height: 1.28; font-weight: 850; letter-spacing: .035em; }
+.team-label { font-size: 1.38cqw; margin-top: .43cqw; font-weight: 550; word-spacing: -.21em; }
+.team-action { font-size: 1.53cqw; margin-top: 2.06cqw; margin-bottom: 1cqw; color: var(--accent); }
+
+/* 手机版原图中两张独立照片也用于团队介绍弹窗。 */
+.team-banner { height: min(37vw, 204px); overflow: hidden; display: flex; align-items: center; }
+.team-banner .team-photo {
+  position: static;
+  z-index: auto;
+  width: 100%;
+  aspect-ratio: 390 / 248;
+  background: url('./assets/mobile.png') 8.05% 76.01% / 227.44% auto no-repeat;
+  mask-image: none;
+}
+.team-banner.hardware .team-photo { background-position-x: 92.35%; }
+
+.section-bar { display: flex; align-items: center; background: #ffffff85; padding: 1% 3.12%; }
+.section-bar .text-link { font-size: 1.71cqw; }
+.circuit-line {
+  height: 1.44cqw;
+  flex: 1;
+  margin: 0 3.5% 0 3.1%;
+  background: linear-gradient(to right, transparent, #00bbcb 10%, #05bab5 90%, transparent);
+  clip-path: polygon(0 93%, 54% 93%, 56.5% 0, 100% 0, 100% 7%, 56.55% 7%, 54.05% 100%, 0 100%);
+}
+.project-area { padding: 2.05% 3.12% 3.5%; }
+.project-card { display: grid; grid-template-columns: 46% 1fr; background: #fff; border-radius: 1.2cqw; overflow: hidden; }
+.project-cover { position: relative; min-height: 23cqw; overflow: hidden; }
+.project-cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.project-card:hover img { transform: scale(1.03); }
+.project-summary { align-self: center; padding: 3.25cqw 4.2cqw; }
+.project-summary h3 { font-size: clamp(28px, 2.8cqw, 46px); margin: .24em 0; font-weight: 830; }
+.project-summary p, .about p, .join-section p, .honors span {
+  font-size: clamp(15px, 1.27cqw, 22px);
+  color: var(--body);
+  line-height: 1.85;
+}
+.project-summary .text-link { margin-top: 1.5em; font-size: clamp(16px, 1.43cqw, 24px); }
+.honors { margin-top: 2.3cqw; display: flex; gap: 1.5em; align-items: center; }
+.honors h3, .history h3, .address h3 {
+  display: flex;
+  align-items: center;
+  gap: .36em;
+  font-size: clamp(18px, 1.64cqw, 28px);
+}
+.honors svg, .address svg { width: 1.2em; height: 1.2em; color: var(--blue); }
+.about, .join-section { display: grid; grid-template-columns: 1.2fr 1fr; padding: 4% 5%; gap: 6%; align-items: center; }
+.about { background: #fff; }
+.about h2, .join-section h2 { margin-bottom: .55em; }
+.history, .address { padding-left: 3cqw; border-left: 1px solid #b8d9ef; }
+.history p, .address p { margin-top: .55em; }
+.address .text-link { gap: .4em; margin-top: 1em; font-size: clamp(14px, 1.2cqw, 20px); }
+.address .text-link svg { margin: 0; width: 1.04em; stroke-width: 2; }
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .hero-actions .action { height: 36px; font-size: 14px; }
+  .hero p { font-size: 1.6cqw; }
+  .team-label, .team-action { font-size: 14px; }
+  .team-label span { display: none; }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 0;
+    aspect-ratio: auto;
+    flex-direction: column-reverse;
+    background: linear-gradient(120deg, #f0f8ff 0%, #deefff 73%);
+  }
+  .hero-content { width: 100%; margin: 0; padding: 5.6cqw 5.55cqw 0; }
+  .hero h1 { font-size: min(10.04cqw, 54px); letter-spacing: .035em; line-height: 1.17; }
+  .hero p { margin-top: 1.2cqw; font-size: min(3.86cqw, 20px); line-height: 1.5; letter-spacing: .022em; }
+  .hero-actions { gap: 3.6cqw; margin-top: min(4.96cqw, 24px); }
+  .hero-actions .action { width: 48.7%; height: clamp(38px, 9.7cqw, 52px); font-size: min(4.32cqw, 21px); border-radius: .46em; }
+  .hero-actions .secondary { width: 47.3%; }
+  .hero-art, .team-card .team-photo { background-image: url('./assets/mobile.png'); }
+  .hero-art {
+    position: static;
+    width: 100%;
+    aspect-ratio: 887 / 452;
+    background-position: center 41.75%;
+    mask-image: linear-gradient(to bottom, transparent, black 9%);
+  }
+  .directions { padding: 5.3% 3.95% 7.45%; }
+  .directions h2 { margin-left: 1.05%; }
+  .team-grid { gap: 2cqw; margin-top: 4.1cqw; }
+  .team-card {
+    justify-content: flex-start;
+    aspect-ratio: 400 / 461;
+    border-radius: 2.55cqw;
+    background: linear-gradient(165deg, white 25%, var(--soft));
+  }
+  .team-card .team-photo {
+    position: static;
+    margin: .4cqw auto 0;
+    width: calc(100% - .8cqw);
+    aspect-ratio: 390 / 248;
+    background-position: 8.05% 76.01%;
+    background-size: 227.44% auto;
+    mask-image: none;
+    border-radius: 2.1cqw;
+  }
+  .team-card.hardware .team-photo { background-position-x: 92.35%; }
+  .team-name, .team-label { margin-left: 7.6%; }
+  .team-name { font-size: 5.52cqw; margin-top: 2.1cqw; letter-spacing: .03em; }
+  .team-label { font-size: 3.35cqw; margin-top: 1.02cqw; word-spacing: normal; }
+  .team-label span, .team-action span, .section-bar .text-link span { display: none; }
+  .team-action { margin: auto 7% 4.7% auto; font-size: 4.5cqw; }
+  .team-action svg { stroke-width: 2.45; }
+  .section-bar { padding: 0 4.7% 3%; background: transparent; }
+  .section-bar .text-link { font-size: 3.92cqw; }
+  .circuit-line { height: 2.06cqw; clip-path: polygon(0 91%, 73% 91%, 79% 0, 100% 0, 100% 10%, 79% 10%, 73% 100%, 0 100%); }
+  .project-area { padding: 1% 4% 7%; }
+  .project-card { grid-template-columns: 1fr; border-radius: 3.4cqw; }
+  .project-cover { aspect-ratio: 1.9; }
+  .project-summary { padding: 5cqw; }
+  .project-summary .text-link { margin-top: 1em; }
+  .honors { margin-top: 6cqw; gap: 12px; flex-wrap: wrap; }
+  .honors span { font-size: 13px; }
+  .about, .join-section { grid-template-columns: 1fr; padding: 8% 5%; gap: 22px; }
+  .history, .address { padding: 18px 0 0; border: none; border-top: 1px solid var(--edge); }
+}

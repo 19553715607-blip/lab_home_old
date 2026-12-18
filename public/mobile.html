@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>手机端预览 · 夫子知新实验室</title>
+    <style>
+      body { margin: 0; display: grid; place-items: center; min-height: 100dvh; background: #e1eaf4; }
+      iframe { width: min(100%, 390px); height: min(100dvh, 844px); border: 0; background: white; box-shadow: 0 6px 36px #14386724; }
+    </style>
+  </head>
+  <body>
+    <iframe title="手机端网页"></iframe>
+    <script>
+      document.querySelector('iframe').src = location.search === '?project' ? './index.html#/projects/sankong' : './index.html'
+    </script>
+  </body>
+</html>
